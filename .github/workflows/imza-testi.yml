@@ -1,0 +1,19 @@
+name: Imza testi (gecici)
+on: push
+jobs:
+  t:
+    if: github.ref == 'refs/heads/ci-imza-testi'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '17'}
+      - run: |
+          keytool -genkeypair -keystore $RUNNER_TEMP/t.jks -alias dilbaz -keyalg RSA -keysize 2048 -validity 10000 -storepass testpass1 -keypass testpass1 -dname "CN=Test"
+          export DILBAZ_KEYSTORE_PATH=$RUNNER_TEMP/t.jks DILBAZ_KEYSTORE_PASSWORD=testpass1 DILBAZ_KEY_ALIAS=dilbaz DILBAZ_KEY_PASSWORD=testpass1
+          chmod +x gradlew && ./gradlew bundleRelease assembleRelease --no-daemon
+          ls -la app/build/outputs/bundle/release app/build/outputs/apk/release
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | tail -1
+          $ANDROID_HOME/build-tools/*/apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk | head -2 || true
+          unzip -p app/build/outputs/apk/release/app-release.apk AndroidManifest.xml | head -c 0
+          $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/aapt2 dump badging app/build/outputs/apk/release/app-release.apk | head -3
