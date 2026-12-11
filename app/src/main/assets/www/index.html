@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ff">
+<title>Dilbaz</title>
+<script>try{var s=JSON.parse(localStorage.getItem("ka_settings")||"{}"),t=s.theme||"light";document.documentElement.dataset.theme=(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ============ ANA SAYFA ============ -->
+<section class="screen tab" id="home">
+  <div class="topbar">
+    <button class="me" id="hMe">
+      <span class="ava" id="hAva">🦊</span>
+      <span style="flex:1;min-width:0"><span class="hi" id="hHi" style="display:block">Merhaba 👋</span><span class="nm" id="hNick" style="display:block">Dilbaz</span><span class="lv hide" id="hLv">Seviye 1</span><span class="hide"><i id="hXp"></i></span></span>
+    </button>
+    <button class="chip fire" id="hFireChip" aria-label="Seri"><span class="f">🔥</span><span id="hFire">0</span></button>
+    <button class="chip" id="hCoinChip" aria-label="Altın">🪙 <span id="hCoins">0</span></button>
+  </div>
+
+  <button class="card today" id="todayCard">
+    <div class="ring"><svg width="52" height="52" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="22" fill="none" stroke-width="7"/><circle id="goalRing" class="fil" cx="26" cy="26" r="22" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 200"/></svg><span id="goalEmo">🔥</span></div>
+    <div class="t"><b id="goalTxt">Günlük hedef</b><small id="goalSub"></small><span class="hide"><i id="goalBar"></i></span></div>
+    <span class="qpill" id="questPill">🎯 0/3</span>
+  </button>
+
+  <div class="step"><span class="num">1</span>Seviyeni seç</div>
+  <div class="lvrow" id="hLevels"></div>
+  <p class="hint2" id="hLvInfo"></p>
+
+  <div class="step"><span class="num">2</span>Soru yönünü seç</div>
+  <div class="dirrow" id="hDir">
+    <button data-v="tr"><b>Türkçe → İngilizce</b><small>elma → apple</small></button>
+    <button data-v="en"><b>İngilizce → Türkçe</b><small>apple → elma</small></button>
+    <button data-v="mix"><b>Karışık</b><small>ikisi sırayla</small></button>
+  </div>
+
+  <div class="step"><span class="num">3</span>Oyununu seç</div>
+  <div class="list" id="tiles"></div>
+
+  <div class="step plain">Etkinlikler</div>
+  <div class="list">
+    <button class="row ev" id="placeCard" style="--c:#2ecc71"><span class="ic">🧭</span><span class="tx"><b>Seviyeni bul</b><small>2 dakikalık test · +50 🪙</small></span><span class="go">Başla</span></button>
+    <button class="row ev" id="dailyCard" style="--c:#ff9142"><span class="ic">📅</span><span class="tx"><b id="dailyTitle">Günün sorusu</b><small id="dailySub"></small></span><span class="go" id="dailyGo">Başla</span></button>
+    <button class="row ev" id="themeCard" style="--c:#ff5fa2"><span class="ic" id="themeIc">🎉</span><span class="tx"><b id="themeTitle">Tema Haftası</b><small id="themeSub"></small></span><span class="go">Oyna</span></button>
+    <button class="row ev" id="chalCard" style="--c:#1fc1e8"><span class="ic">⚔️</span><span class="tx"><b>Arkadaşına meydan oku</b><small>Aynı 10 soru, kod ile gönder</small></span><span class="go">Oyna</span></button>
+  </div>
+  <p class="foot" id="wordCount"></p>
+</section>
+
+<!-- ============ HARİTA ============ -->
+<section class="screen tab" id="map">
+  <div class="head"><h2>🗺️ Macera Haritası</h2></div>
+  <div class="lvrow" id="mLevels"></div>
+  <div class="mapinfo"><span id="mInfo1"></span><span id="mInfo2"></span></div>
+  <div class="path" id="path"></div>
+</section>
+
+<!-- ============ LİG ============ -->
+<section class="screen tab" id="league">
+  <div class="head"><h2>🏆 Lig ve Sıralamalar</h2></div>
+  <div class="tabs2" id="lgTabs"><button data-v="league">Haftalık Lig</button><button data-v="boards">Sıralamalar</button></div>
+  <div id="lgView">
+    <div class="tier t0" id="tierCard"><span class="em" id="tierEm">🥉</span><div><h3 id="tierName">Bronz Lig</h3><p id="tierSub"></p></div></div>
+    <div class="tierlad" id="tierLad"></div>
+    <div class="lbme"><div class="t" id="lgMe">Her doğru cevap XP kazandırır. Haftanın sonunda ilk 5 bir üst lige çıkar!</div></div>
+    <div class="lblist" id="lgList"></div>
+  </div>
+  <div id="bdView" class="hide">
+    <div class="lbtabs" id="bdModes"><button data-v="survival">❤️ Hayatta Kal</button><button data-v="endless">♾️ Sonsuz</button><button data-v="mixed">🎲 Tüm Seviyeler</button><button data-v="listen">🎧 Dinleme</button><button data-v="daily">📅 Günün Soruları</button><button data-v="theme">🎉 Tema</button></div>
+    <div class="lblv" id="bdLevels"></div>
+    <div class="dirseg" id="bdDirs"><button data-v="tr">TR → EN</button><button data-v="en">EN → TR</button><button data-v="mix">🔀 Karışık</button></div>
+    <div class="lbme"><div class="t" id="bdMe"></div></div>
+    <div class="lblist" id="bdList"></div>
+  </div>
+</section>
+
+<!-- ============ HATA DEFTERİ ============ -->
+<section class="screen tab" id="notebook">
+  <div class="head"><h2>📕 Hata Defteri</h2></div>
+  <div class="card nbhero">
+    <div class="n" id="nbN">0</div>
+    <p id="nbText"></p>
+    <button class="btn" id="nbStudy">Defteri çalış 📖</button>
+    <p class="muted" id="nbMastered" style="margin:10px 0 0;font-size:12.5px"></p>
+  </div>
+  <div class="sec">Kelimeler</div>
+  <div class="card" id="nbListWrap" style="padding:4px 12px"><div id="nbList"></div></div>
+</section>
+
+<!-- ============ PROFİL ============ -->
+<section class="screen tab" id="profile">
+  <div class="prof">
+    <button class="ava" id="pAva">🦊</button>
+    <button id="pNick" style="display:block;margin:0 auto"><h2 id="pNickH"></h2></button>
+    <div class="lvl" id="pLv"></div>
+    <div class="bar"><i id="pXp"></i></div>
+    <div class="muted" id="pXpTxt" style="font-size:12px;margin-top:6px"></div>
+  </div>
+  <div class="row2" style="margin-top:14px"><button class="btn sm gold" id="pShop">🛒 Dükkan</button><button class="btn sm ghost" id="pSettings">⚙️ Ayarlar</button></div>
+  <div class="sec">İstatistikler</div>
+  <div class="grid3" id="pStats"></div>
+  <div class="sec">Rozetler <span id="pBadgeN"></span></div>
+  <div class="badges" id="pBadges"></div>
+</section>
+
+<!-- ============ DÜKKAN ============ -->
+<section class="screen" id="shop" style="overflow-y:auto">
+  <div class="head"><button class="iconbtn" data-back>←</button><h2>🛒 Dükkan</h2></div>
+  <div class="card" style="text-align:center;margin-bottom:14px"><div class="muted" style="font-size:13px;font-weight:700">ALTININ</div><div class="wallet">🪙 <span id="sCoins">0</span></div></div>
+  <div id="shopItems"></div>
+  <div class="card earn"><b>Nasıl altın kazanılır?</b><br>✅ Her doğru cevap: <b>+1</b> (B2 ve üstü <b>+2</b>)<br>🔥 Günlük hedefi tamamla: <b>+10</b><br>🗺️ Bölüm geç: <b>+10…20</b> · 🐉 Boss: <b>+50</b><br>📅 Günlük meydan okuma: doğru başına <b>+3</b>, 10/10'a <b>+20</b><br>⭐ Seviye atla: <b>+30</b> · 🏅 Rozet: <b>+25</b> · 📕 Defterden kelime çıkar: <b>+3</b></div>
+</section>
+
+<!-- ============ AYARLAR ============ -->
+<section class="screen" id="settings" style="overflow-y:auto">
+  <div class="head"><button class="iconbtn" data-back>←</button><h2>⚙️ Ayarlar</h2></div>
+  <div class="card" style="padding:4px 14px">
+    <div class="setrow"><div><label>Oyuncu adı</label><small>Sıralama ve liglerde görünür</small></div><button class="btn sm ghost" id="setNick">Değiştir ✏️</button></div>
+    <div class="setrow"><div><label>Görünüm</label><small>Açık, koyu ya da telefona göre</small></div><div class="seg" id="setTheme"><button data-v="light">☀️ Açık</button><button data-v="dark">🌙 Koyu</button><button data-v="auto">📱 Oto</button></div></div>
+    <div class="setrow"><div><label>Seviye testi</label><small id="setPlaceNote"></small></div><button class="btn sm ghost" id="setPlace">Testi çöz 🧭</button></div>
+    <div class="setrow"><div><label>Soru yönü</label></div><div class="seg" id="setDir"><button data-v="mix">Karışık</button><button data-v="tr">TR→EN</button><button data-v="en">EN→TR</button></div></div>
+    <div class="setrow"><div><label>Süre</label><small>Soru başına</small></div><div class="seg" id="setTime"><button data-v="8">8 sn</button><button data-v="10">10 sn</button><button data-v="15">15 sn</button></div></div>
+    <div class="setrow"><div><label>Günlük hedef</label><small>Seri için her gün toplanacak XP</small></div><div class="seg" id="setGoal"><button data-v="30">Rahat</button><button data-v="50">Normal</button><button data-v="100">Ciddi</button></div></div>
+    <div class="setrow"><div><label>Ses ve titreşim</label></div><button class="toggle" id="setSound"></button></div>
+    <div class="setrow"><div><label>Günlük hatırlatma</label><small id="setRemindNote"></small></div><button class="toggle" id="setRemind"></button></div>
+    <div class="setrow" id="setHourRow"><div><label>Hatırlatma saati</label></div><div class="seg" id="setHour"><button data-v="18">18:00</button><button data-v="20">20:00</button><button data-v="22">22:00</button></div></div>
+  </div>
+  <p class="muted" style="text-align:center;font-size:12px;margin-top:14px">Dilbaz · sürüm 1.0</p>
+</section>
+
+<!-- ============ OYUN ============ -->
+<section class="screen" id="game">
+  <div class="top">
+    <button class="iconbtn" id="quitBtn" aria-label="Çık">✕</button>
+    <div class="pill" id="lifePill">❤️ <span id="lives">1</span></div>
+    <div class="pill" id="cwPill">✅ <span id="cCount">0</span>&nbsp;❌ <span id="wCount">0</span></div>
+    <div class="pill">🔥 <span id="streak">0</span></div>
+    <span class="sp"></span>
+    <div class="pill">⭐ <span id="score">0</span></div>
+  </div>
+  <div class="timer" id="timer"><i id="timerBar"></i></div>
+  <div class="tinfo"><span id="modeTag"></span><span><span id="qNo">Soru 1</span> · <span id="tLeft">10 sn</span></span></div>
+  <div class="progdots" id="dots"></div>
+  <div class="qcard" id="qcard">
+    <span class="dir" id="qdir"></span>
+    <button class="speak" id="qSpeak" aria-label="Dinle">🔊</button>
+    <button class="bigplay" id="bigplay" aria-label="Tekrar dinle">🔊</button>
+    <div class="qword" id="qword">…</div>
+    <div class="qmean" id="qmean"></div>
+    <div class="sndfail hide" id="sndFail"><span id="sndFailTxt"></span><div class="row2"><button class="btn sm ghost" id="sndShow">Yazıyı göster</button><button class="btn sm gold hide" id="sndFix">Ses paketini kur</button></div></div>
+  </div>
+  <div class="answers" id="answers"></div>
+  <div class="jokers" id="jokers">
+    <button class="joker" id="jkFifty">✂️ 50:50 <span class="n" id="jkFiftyN">0</span></button>
+    <button class="joker" id="jkFreeze">❄️ Dondur <span class="n" id="jkFreezeN">0</span></button>
+    <button class="joker passive" id="jkShield">🛡️ Kalkan <span class="n" id="jkShieldN">0</span></button>
+  </div>
+  <div class="next">
+    <div class="verdict" id="verdict"></div>
+    <button class="btn" id="nextBtn" hidden>Devam ➜</button>
+  </div>
+</section>
+
+<!-- ============ SONUÇ ============ -->
+<section class="screen" id="result">
+  <div class="res-head"><div class="emo" id="rEmo">🏁</div><h2 id="rTitle">Oyun bitti</h2><p id="rSub"></p></div>
+  <div class="big" id="rScore">0</div>
+  <div class="stars hide" id="rStars"></div>
+  <div class="badge" id="rBadge">🏆 YENİ REKOR!</div>
+  <div class="emojigrid hide" id="rGrid"></div>
+  <div class="rrank" id="rRank"></div>
+  <div class="rewards" id="rRewards"></div>
+  <div class="grid3" style="margin-top:12px">
+    <div class="stat"><b id="rC">0</b><small>Doğru</small></div>
+    <div class="stat"><b id="rW">0</b><small>Yanlış</small></div>
+    <div class="stat"><b id="rS">0</b><small>En iyi seri</small></div>
+  </div>
+  <div class="missed" id="rMissed"></div>
+  <div class="res-btns">
+    <button class="btn" id="rPrimary">Tekrar oyna</button>
+    <div class="row2"><button class="btn ghost" id="rShare">📸 Paylaş</button><button class="btn ghost" id="rHome">Ana sayfa</button></div>
+  </div>
+</section>
+
+<!-- ============ KONUŞMA ============ -->
+<section class="screen" id="speak">
+  <div class="top">
+    <button class="iconbtn" id="spQuit">✕</button>
+    <div class="pill">🎙️ <span id="spProg">1 / 10</span></div>
+    <span class="sp"></span>
+    <div class="pill">⭐ <span id="spScore">0</span></div>
+  </div>
+  <div class="qcard" id="spCard" style="margin-top:18px">
+    <span class="dir" id="spLevel"></span>
+    <button class="speak show" id="spSpeakBtn" aria-label="Dinle">🔊</button>
+    <div class="qword" id="spWord"></div>
+    <div class="hint" id="spHint"></div>
+  </div>
+  <button class="mic" id="spMic">🎙️</button>
+  <div class="heard" id="spHeard"></div>
+  <div class="verdict" id="spVerdict"></div>
+  <div class="row2"><button class="btn ghost sm" id="spHintBtn">💡 İpucu</button><button class="btn ghost sm" id="spSkip">Geç ➜</button></div>
+  <div class="next"><button class="btn" id="spNext" hidden>Devam ➜</button></div>
+</section>
+
+<!-- ============ SEVİYE TESTİ ============ -->
+<section class="screen" id="place">
+  <div class="top"><button class="iconbtn" id="plQuit">✕</button><span class="sp"></span><div class="pill">🧭 <span id="plProg"></span></div></div>
+  <div class="placehead"><h2>Seviye Testi</h2><p>İngilizce kelimenin Türkçesini seç. Emin değilsen tahmin etme, "Bilmiyorum" de.</p></div>
+  <div class="ladder" id="plLadder"></div>
+  <div class="qcard" id="plCard"><span class="dir" id="plDir"></span><div class="qword" id="plWord"></div></div>
+  <div class="answers" id="plAnswers"></div>
+  <button class="btn ghost" id="plIdk" style="margin-top:14px">🤷 Bilmiyorum</button>
+</section>
+<section class="screen" id="placeRes" style="overflow-y:auto">
+  <div class="res-head"><div class="emo">🧭</div><h2>Senin seviyen</h2></div>
+  <div class="lvbig" id="prLv">B1</div>
+  <div class="lvname" id="prName">Orta</div>
+  <div class="ladder" id="prLadder" style="margin-top:14px"></div>
+  <div class="vocab">Tahmini İngilizce kelime bilgin<b id="prEst">~1.000</b></div>
+  <p class="muted" id="prDesc" style="text-align:center;font-size:14.5px;line-height:1.45;margin:6px 8px 0"></p>
+  <div class="rewards" id="prReward"><span>🎁 İlk test ödülü: +50 🪙</span></div>
+  <div class="res-btns"><button class="btn green" id="prStart">Başla</button><button class="btn ghost" id="prShare">📤 Sonucu paylaş</button></div>
+</section>
+
+<!-- ============ MEYDAN OKUMA SONUCU ============ -->
+<section class="screen" id="chalRes" style="overflow-y:auto">
+  <div class="res-head"><div class="emo" id="crEmo">⚔️</div><h2 id="crTitle"></h2><p id="crSub"></p></div>
+  <div class="vs" id="crVs"></div>
+  <div class="rewards" id="crRw"></div>
+  <div id="crCodeWrap" class="card" style="margin-top:12px;text-align:center">
+    <div class="muted" style="font-size:13px">Arkadaşın bu kodu <b>Meydan Oku → Kod gir</b> bölümüne yazacak:</div>
+    <div class="codebox" id="crCode"></div>
+  </div>
+  <div class="missed"><h4>Soru soru</h4><div class="cmp" id="crTable"></div></div>
+  <div class="res-btns">
+    <button class="btn cyan" id="crShare">📤 Gönder</button>
+    <div class="row2"><button class="btn ghost" id="crAgain">⚔️ Yeni meydan okuma</button><button class="btn ghost" id="crHome">Ana sayfa</button></div>
+  </div>
+</section>
+
+<!-- ============ DÜELLO ============ -->
+<section class="screen" id="duelSetup">
+  <div class="head"><button class="iconbtn" data-back>←</button><h2>⚔️ Düello</h2></div>
+  <div class="howto">Telefonu ikinizin <b>arasına, masaya</b> koyun. Ekran ikiye bölünür, herkes kendi yarısını görür. Aynı soru ikinize birden gelir: <b>ilk doğru bilen puanı alır.</b> Yanlış cevap veren o soruda bekler.</div>
+  <div class="field"><label><span class="pdot" style="background:#22d3ee"></span>1. Oyuncu (alt taraf)</label><input id="dsN1" maxlength="14" placeholder="Oyuncu 1"></div>
+  <div class="field"><label><span class="pdot" style="background:#ec4899"></span>2. Oyuncu (üst taraf)</label><input id="dsN2" maxlength="14" placeholder="Oyuncu 2"></div>
+  <div class="opts">
+    <div class="optrow"><label>Soru sayısı</label><div class="seg" id="segRounds"><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>
+    <div class="optrow"><label>Soru yönü</label><div class="seg" id="segDDir"><button data-v="tr">TR → EN</button><button data-v="en">EN → TR</button><button data-v="mix">Karışık</button></div></div>
+    <div class="optrow"><label>Seviye</label><div class="seg" id="segDLevel"><button data-v="sel" id="dsLvBtn">A1</button><button data-v="mix">Tümü</button></div></div>
+  </div>
+  <div class="next"><button class="btn" id="dsStart">Başla ⚔️</button></div>
+</section>
+<section class="screen duel" id="duel">
+  <div class="half p2" id="h2"></div>
+  <div class="mid"><button class="iconbtn" id="dQuit">✕</button><span class="rnd" id="dRound">1/10</span><div class="timer" id="dTimer"><i id="dTimerBar"></i></div></div>
+  <div class="half p1" id="h1"></div>
+</section>
+<section class="screen" id="duelEnd" style="overflow-y:auto">
+  <div class="res-head"><div class="emo">🏆</div><h2 id="deTitle">Kazanan</h2><p id="deSub"></p></div>
+  <div class="dres">
+    <div class="stat" id="deS1"><b id="deP1">0</b><small id="deN1">Oyuncu 1</small></div>
+    <div class="stat" id="deS2"><b id="deP2">0</b><small id="deN2">Oyuncu 2</small></div>
+  </div>
+  <div class="missed" id="deWords"></div>
+  <div class="res-btns"><button class="btn" id="deAgain">Rövanş ⚔️</button><button class="btn ghost" id="deHome">Ana sayfa</button></div>
+</section>
+
+<!-- ============ SEKME ÇUBUĞU ============ -->
+<nav class="tabbar" id="tabbar">
+  <button data-t="home"><span class="i">🏠</span>Ana Sayfa</button>
+  <button data-t="map"><span class="i">🗺️</span>Harita</button>
+  <button data-t="league"><span class="i">🏆</span>Lig</button>
+  <button data-t="notebook"><span class="i">📕</span>Defter<span class="dot hide" id="tabNbDot">0</span></button>
+  <button data-t="profile"><span class="i">👤</span>Profil</button>
+</nav>
+
+<div class="modal" id="dlg"><div class="box" id="dlgBox"></div></div>
+<div class="sheet" id="qsheet"><div class="box">
+  <div class="grab"></div>
+  <div class="qh"><h3>🎯 Bugünün görevleri</h3><span id="questTimer"></span></div>
+  <p class="qsub">Görevleri bitir, altın kazan. Üç görevin hepsini bitirdiğin her gün 1 🔑 anahtar alırsın.</p>
+  <div id="questList"></div>
+  <div class="chests"><div class="ct"><span>Haftalık sandık · <b id="chestTxt"></b></span><span id="chestWeek"></span></div><div class="keys" id="chestKeys"></div></div>
+  <button class="btn ghost" id="qsClose" style="margin-top:16px">Kapat</button>
+</div></div>
+<div class="sheet" id="sheet"><div class="box" id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="words.js"></script>
+<script src="words2.js"></script>
+<script src="words3.js"></script>
+<script src="words4.js"></script>
+<script src="words5.js"></script>
+<script src="words6.js"></script>
+<script src="words7.js"></script>
+<script src="leaderboard-config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/content.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/speak.js"></script>
+<script src="js/duel.js"></script>
+<script src="js/share.js"></script>
+<script src="js/online.js"></script>
+<script src="js/quests.js"></script>
+<script src="js/placement.js"></script>
+<script src="js/challenge.js"></script>
+<script>
+  document.getElementById("quitBtn").addEventListener("click", () => A.Q.quit());
+  document.getElementById("nextBtn").addEventListener("click", () => A.Q.next());
+  document.getElementById("qSpeak").addEventListener("click", () => A.Q.speakCurrent());
+  document.getElementById("bigplay").addEventListener("click", () => A.Q.speakCurrent());
+  document.getElementById("jkFifty").addEventListener("click", () => A.Q.fifty());
+  document.getElementById("jkFreeze").addEventListener("click", () => A.Q.freeze());
+  document.getElementById("jkShield").addEventListener("click", () => A.Q.shieldInfo());
+  document.getElementById("sndShow").addEventListener("click", () => A.Q.showWord());
+  document.getElementById("sndFix").addEventListener("click", () => { try{ A.Native.installVoice(); }catch(e){} });
+  A.init();
+</script>
+</body>
+</html>

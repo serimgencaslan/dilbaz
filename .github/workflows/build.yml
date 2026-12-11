@@ -1,0 +1,46 @@
+name: Derle
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.DILBAZ_KEYSTORE_BASE64 }}
+      DILBAZ_KEYSTORE_PASSWORD: ${{ secrets.DILBAZ_KEYSTORE_PASSWORD }}
+      DILBAZ_KEY_ALIAS: ${{ secrets.DILBAZ_KEY_ALIAS }}
+      DILBAZ_KEY_PASSWORD: ${{ secrets.DILBAZ_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+
+      - name: Deneme APK'sı (debug)
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dilbaz-deneme-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      # Yayın paketi: yalnızca imza anahtarı GitHub Secrets'a eklendiyse çalışır
+      - name: Yayın paketi (imzalı AAB + APK)
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/dilbaz-upload.jks"
+          export DILBAZ_KEYSTORE_PATH="$RUNNER_TEMP/dilbaz-upload.jks"
+          ./gradlew bundleRelease assembleRelease --no-daemon
+          rm -f "$RUNNER_TEMP/dilbaz-upload.jks"
+      - uses: actions/upload-artifact@v4
+        if: env.KEYSTORE_B64 != ''
+        with:
+          name: Dilbaz-play-store-aab
+          path: |
+            app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/apk/release/app-release.apk
