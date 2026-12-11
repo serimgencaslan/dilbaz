@@ -550,3 +550,24 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .pt{position:fixed;z-index:35;width:10px;height:10px;border-radius:3px;pointer-events:none}
 @media (max-height:700px){.qcard{padding:16px 14px 14px;margin:8px 0 10px}.qword{font-size:33px;margin-top:10px}.ans{min-height:52px;padding:8px 12px}.bigplay{width:86px;height:86px;font-size:38px}.tile{min-height:112px}}
 @media (max-width:370px){.top{gap:6px}.top .pill{padding:7px 9px;font-size:14px}.chip{padding:7px 9px;font-size:15px}.lvrow button{font-size:15px}}
+/* ---------- tablet ve geniş ekran: içerik ortada, okunur genişlikte ---------- */
+@media (min-width:700px){
+  .screen{padding-left:calc(50% - 330px);padding-right:calc(50% - 330px)}
+  .tabbar{padding-left:calc(50% - 330px);padding-right:calc(50% - 330px)}
+  .sheet{justify-content:center}
+  .sheet .box{max-width:680px}
+  .toast{max-width:640px}
+}
+@media (min-width:700px) and (min-height:950px){
+  .qcard{padding:40px 24px 34px;margin:20px 0 22px}
+  .qword{font-size:56px}
+  .qmean{font-size:20px}
+  .answers{gap:14px}
+  .ans{min-height:80px;padding:12px 18px}
+  .ans .w{font-size:23px}
+  .ans .m{font-size:16px}
+  .ans .k{width:42px;height:42px;font-size:18px}
+  .timer{height:14px}
+  .jokers{margin-top:18px}
+  .joker{padding:14px 6px;font-size:15px}
+}
