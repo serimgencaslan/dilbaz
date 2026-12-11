@@ -18,7 +18,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      # Android SDK GitHub'ın Ubuntu makinesinde hazır kurulu; eksik platform (API 36) Gradle tarafından indirilir
 
       - name: Deneme APK'sı (debug)
         run: |
